@@ -25,55 +25,106 @@
     .header h1 { margin: 0; color: #1e3a8a; font-size: 22px; font-weight: bold; }
     .header p { margin: 5px 0 0; color: #64748b; font-size: 13px; }
 
-    /* 基本資料表格 */
     .info-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
     .info-table td { border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 13px; }
     .info-table td.label { background: #f8fafc; font-weight: bold; color: #334155; width: 22%; }
     .info-table td input { width: 100%; border: none; outline: none; font-size: 13px; background: transparent; }
 
-    /* 搜尋調閱 */
     .search-bar { display: flex; gap: 10px; margin-bottom: 15px; background: #eff6ff; padding: 10px; border-radius: 6px; border: 1px solid #bfdbfe; }
     .search-bar input { flex: 1; padding: 8px 12px; border: 1px solid #93c5fd; border-radius: 4px; font-size: 13px; }
 
-    /* 須知條款區塊 */
-    .section-card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; background: #ffffff; page-break-inside: avoid !important; }
+    .section-card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; background: #ffffff; page-break-inside: avoid !important; break-inside: avoid !important; }
     .section-title { font-size: 14.5px; font-weight: bold; color: #1e3a8a; margin-top: 0; margin-bottom: 8px; border-left: 4px solid #2563eb; padding-left: 8px; }
     .section-card ol { margin: 0; padding-left: 20px; font-size: 12.5px; color: #475569; line-height: 1.6; }
     .checkbox-label { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; font-weight: bold; color: #166534; cursor: pointer; }
 
-    /* 簽名板區塊 */
     .sig-group-title { font-size: 15px; font-weight: bold; color: #0f172a; margin-top: 20px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     
-    .sig-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; background: #fafafa; margin-bottom: 12px; page-break-inside: avoid !important; }
+    .sig-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; background: #fafafa; margin-bottom: 12px; page-break-inside: avoid !important; break-inside: avoid !important; }
     .sig-card-header { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
     .sig-card-header input, .sig-card-header select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12.5px; background: #fff; }
     
-    .canvas-container { border: 1.5px dashed #94a3b8; background: #fff; border-radius: 4px; margin: 6px 0; touch-action: none; }
-    .canvas-container canvas { width: 100%; height: 110px; display: block; }
-    .sig-img-preview { display: none; max-height: 90px; margin: 4px 0; }
+    .canvas-container { 
+      border: 1.5px dashed #94a3b8; 
+      background: #fff; 
+      border-radius: 4px; 
+      margin: 6px 0; 
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none; 
+    }
+    .canvas-container canvas { width: 100%; height: 120px; display: block; }
+    /* 確保簽名圖片完整置中縮放，不被裁切 */
+    .sig-img-preview { display: none; width: auto; height: 110px; max-width: 95%; object-fit: contain; margin: 0 auto; }
 
-    /* 歷史紀錄區 */
     .history-list { font-size: 12px; color: #475569; margin-top: 8px; }
-    .history-item { background: #f1f5f9; padding: 6px 10px; border-radius: 4px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .history-item { background: #f1f5f9; padding: 6px 10px; border-radius: 4px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; page-break-inside: avoid !important; }
 
-    /* 按鈕樣式 */
-    .btn { background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
-    .btn-add { background: #059669; }
+    .btn { background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .btn-add { background: #059669; padding: 8px 14px; font-size: 13px; }
     .btn-danger { background: #dc2626; color: white; padding: 4px 8px; font-size: 11px; border-radius: 4px; border: none; cursor: pointer; }
-    .btn-secondary { background: #64748b; }
+    .btn-secondary { background: #64748b; padding: 8px 14px; font-size: 13px; }
     .btn-outline { background: transparent; color: #475569; border: 1px solid #cbd5e1; padding: 4px 8px; font-size: 11px; }
     .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
 
     .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
-    /* PDF 匯出模式樣式 */
     .no-pdf { display: block; }
     .pdf-mode .no-pdf { display: none !important; }
-    .pdf-mode #pdf-wrapper { box-shadow: none; padding: 0; margin: 0; width: 100%; }
+    .pdf-mode #pdf-wrapper { box-shadow: none; padding: 10px; margin: 0; }
     .pdf-mode input::placeholder { color: transparent !important; }
+
+    /* 全螢幕等待提示小視窗 (Loading 遮罩) */
+    #loading-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .loading-box {
+      background: #ffffff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
+
+<!-- 稍等 5 秒提示小視窗 -->
+<div id="loading-modal">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <h3 style="margin: 0 0 8px; color: #1e3a8a; font-size: 18px;">正在產生 PDF 並上傳雲端</h3>
+    <p style="margin: 0; color: #475569; font-size: 14px; line-height: 1.5;">
+      檔案處理中，請稍等約 <strong>5 秒鐘</strong>...<br>
+      <span style="color: #dc2626; font-size: 12.5px;">請勿關閉視窗或重複點擊按鈕</span>
+    </p>
+  </div>
+</div>
 
 <div id="pdf-wrapper">
   
@@ -82,13 +133,11 @@
     <p>包含：行程教育 ‧ 危害因素告知 ‧ 動火作業須知</p>
   </div>
 
-  <!-- 調閱搜尋列 -->
   <div class="search-bar no-pdf">
-    <input type="text" id="search-id" placeholder="輸入單號 (例如: SC-20261111-01) 調閱舊單與補簽...">
+    <input type="text" id="search-id" placeholder="輸入單號 (例如: SC-20261202-01) 調閱舊單與補簽...">
     <button class="btn btn-secondary" onclick="loadData()">調閱舊單 / 補簽</button>
   </div>
 
-  <!-- 基本資料表單（工程名稱、承攬廠商、日期、電話皆為必填） -->
   <table class="info-table">
     <tr>
       <td class="label">工程名稱 <span style="color:red;">*</span></td>
@@ -108,7 +157,6 @@
     </tr>
   </table>
 
-  <!-- 須知一：行程教育 -->
   <div class="section-card">
     <div class="section-title">第一部分：廠商行程與安全教育須知</div>
     <ol>
@@ -123,7 +171,6 @@
     </label>
   </div>
 
-  <!-- 須知二：危害因素告知 -->
   <div class="section-card">
     <div class="section-title">第二部分：施工區域危害因素告知</div>
     <ol>
@@ -138,7 +185,6 @@
     </label>
   </div>
 
-  <!-- 須知三：動火作業須知 -->
   <div class="section-card">
     <div class="section-title">第三部分：動火作業安全須知</div>
     <ol>
@@ -153,13 +199,11 @@
     </label>
   </div>
 
-  <!-- 歷史簽署紀錄 (調閱時呈現) -->
   <div class="section-card" id="history-section" style="display:none;">
     <div class="section-title">歷史電子簽署紀錄 (已存檔內容)</div>
     <div id="history-list-box" class="history-list"></div>
   </div>
 
-  <!-- 多人簽名區 -->
   <div class="sig-group-title">
     <span>電子簽名區（支援多人同時簽名）</span>
     <button class="btn btn-add no-pdf" onclick="addSignatureCard()">+ 新增簽名人員</button>
@@ -167,7 +211,6 @@
 
   <div id="sig-cards-container"></div>
 
-  <!-- 操作按鈕 -->
   <div class="actions no-pdf">
     <button class="btn" id="save-btn" disabled onclick="saveDataAndExportPDF()">儲存並下載 PDF 歸檔</button>
   </div>
@@ -175,7 +218,7 @@
 </div>
 
 <script>
-  // ⚠️ 請填入您的 Google Apps Script 部署網址 ⚠️
+  // ⚠️ 請務必將雙引號內的字串替換成您原本 Google Apps Script 的部署網址 ⚠️
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiSrYT48bt3LcyBc_R1WCzAE1QShaIH_8PdccvesR6C77h3CACQSNSJAveRN0mNVL7/exec";
 
   let sigPadInstances = [];
@@ -186,7 +229,6 @@
     const today = new Date();
     document.getElementById('work-date').valueAsDate = today;
 
-    // SC-西元年月日-01 (自動換日歸零遞增)
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, '0');
     const dd = String(today.getDate()).padStart(2, '0');
@@ -247,8 +289,13 @@
 
     setTimeout(() => {
       const canvas = document.getElementById(canvasId);
-      canvas.width = canvas.parentElement.clientWidth || 650;
-      canvas.height = 110;
+      // 考量高解析度螢幕 (Retina) 避免筆跡模糊或截斷
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const width = canvas.parentElement.clientWidth || 650;
+      const height = 120;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      canvas.getContext("2d").scale(ratio, ratio);
 
       const pad = new SignaturePad(canvas, { minWidth: 1.5, maxWidth: 3, penColor: "#0f172a" });
       sigPadInstances.push({ id: cardCounter, pad: pad, canvas: canvas });
@@ -265,7 +312,6 @@
     if (item) item.pad.clear();
   }
 
-  // 必填檢查邏輯
   function validateForm() {
     const checks = document.querySelectorAll('.agree-check');
     const allChecked = Array.from(checks).every(c => c.checked);
@@ -280,7 +326,50 @@
     document.getElementById('save-btn').disabled = !(allChecked && allRequiredFilled);
   }
 
-  function saveDataAndExportPDF() {
+  // 自動裁切簽名空白邊緣的輔助函式，確保簽名完整、置中且不會被切邊
+  function getTrimmedSignatureDataUrl(canvas) {
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width;
+    const height = canvas.height;
+    const imgData = ctx.getImageData(0, 0, width, height).data;
+
+    let minX = width, minY = height, maxX = 0, maxY = 0;
+    let hasPixel = false;
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const alpha = imgData[(y * width + x) * 4 + 3];
+        if (alpha > 0) {
+          hasPixel = true;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    if (!hasPixel) return canvas.toDataURL('image/png');
+
+    // 保留安全邊距
+    const pad = 15;
+    minX = Math.max(0, minX - pad);
+    minY = Math.max(0, minY - pad);
+    maxX = Math.min(width, maxX + pad);
+    maxY = Math.min(height, maxY + pad);
+
+    const trimWidth = maxX - minX;
+    const trimHeight = maxY - minY;
+
+    const trimmedCanvas = document.createElement('canvas');
+    trimmedCanvas.width = trimWidth;
+    trimmedCanvas.height = trimHeight;
+    trimmedCanvas.getContext('2d').drawImage(canvas, minX, minY, trimWidth, trimHeight, 0, 0, trimWidth, trimHeight);
+
+    return trimmedCanvas.toDataURL('image/png');
+  }
+
+  async function saveDataAndExportPDF() {
     const projectName = document.getElementById('project-name').value.trim();
     const vendorName = document.getElementById('vendor-name').value.trim();
     const workDate = document.getElementById('work-date').value.trim();
@@ -294,6 +383,7 @@
     let validSignatures = 0;
     let newSignatures = [];
     let nameMissing = false;
+    const imgLoadPromises = [];
 
     sigPadInstances.forEach(item => {
       if (!item.pad.isEmpty()) {
@@ -306,12 +396,21 @@
         }
 
         validSignatures++;
-        const dataUrl = item.pad.toDataURL();
+        // 取得自動裁切置中後的完整簽名圖檔
+        const dataUrl = getTrimmedSignatureDataUrl(item.canvas);
 
         const imgEle = document.getElementById(`img-${item.id}`);
+        
+        // 等待圖片完全渲染進 DOM 後才進行 PDF 截圖，防止簽名空白或截斷
+        const loadPromise = new Promise((resolve) => {
+          imgEle.onload = resolve;
+          imgEle.onerror = resolve;
+        });
+        imgLoadPromises.push(loadPromise);
+
         imgEle.src = dataUrl;
         imgEle.style.display = 'block';
-        item.canvas.parentElement.style.border = 'none';
+        item.canvas.parentElement.style.border = '1px solid #cbd5e1';
         item.canvas.style.display = 'none';
 
         newSignatures.push({ role: role, name: name, time: new Date().toLocaleString('zh-TW'), image: dataUrl });
@@ -333,6 +432,16 @@
       return;
     }
 
+    // 顯示「稍等 5 秒」小視窗並鎖定儲存按鈕，防止重複點擊
+    const saveBtn = document.getElementById('save-btn');
+    const loadingModal = document.getElementById('loading-modal');
+    saveBtn.disabled = true;
+    loadingModal.style.display = 'flex';
+
+    // 等待所有簽名圖片載入完成並稍作緩衝 (300ms)
+    await Promise.all(imgLoadPromises);
+    await new Promise(r => setTimeout(r, 300));
+
     const formId = document.getElementById('form-id').value;
     newSignatures.forEach(s => historyLogs.push(s));
 
@@ -347,8 +456,12 @@
     localStorage.setItem('SAFETY_FORM_' + formId, JSON.stringify(formData));
 
     document.body.classList.add('pdf-mode');
+    const wrapper = document.getElementById('pdf-wrapper');
+    const originalWidth = wrapper.style.width;
+    const originalMaxWidth = wrapper.style.maxWidth;
+    wrapper.style.width = '760px';
+    wrapper.style.maxWidth = '760px';
 
-    // 清除 placeholder 避免被轉進 PDF 產生灰字浮水印
     const inputs = document.querySelectorAll('#pdf-wrapper input');
     const placeholders = [];
     inputs.forEach((inp, idx) => {
@@ -356,18 +469,22 @@
       inp.placeholder = '';
     });
 
-    const element = document.getElementById('pdf-wrapper');
     const opt = {
       margin:       [6, 6, 6, 6],
       filename:     `施工安全告知書_${projectName}_${vendorName}_${formId}.pdf`,
       image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+      html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 780 },
       jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
 
-    html2pdf().set(opt).from(element).save().outputPdf('datauristring').then(function(pdfBase64) {
-      
+    try {
+      const pdfBase64 = await html2pdf().set(opt).from(wrapper).save().outputPdf('datauristring');
+
+      // 復原網頁版面
       document.body.classList.remove('pdf-mode');
+      wrapper.style.width = originalWidth;
+      wrapper.style.maxWidth = originalMaxWidth;
+
       inputs.forEach((inp, idx) => {
         inp.placeholder = placeholders[idx];
       });
@@ -380,7 +497,7 @@
       renderHistoryUI();
 
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_URL") {
-        fetch(GOOGLE_SCRIPT_URL, {
+        await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain' },
@@ -392,18 +509,23 @@
             workDate: workDate,
             pdfBase64: pdfBase64
           })
-        })
-        .then(() => {
-          alert("成功！PDF 檔案已下載，且紀錄已自動備份歸檔至 Google 雲端硬碟！");
-        })
-        .catch(err => {
-          alert("PDF 已下載！但上傳雲端時發生問題。");
         });
+        loadingModal.style.display = 'none';
+        saveBtn.disabled = false;
+        alert("成功！PDF 檔案已下載，且紀錄已自動備份歸檔至 Google 雲端硬碟！");
       } else {
-        alert("PDF 下載成功！");
+        loadingModal.style.display = 'none';
+        saveBtn.disabled = false;
+        alert("PDF 下載成功！（尚未設定 Google 雲端網址，僅完成本機下載）");
       }
-
-    });
+    } catch (err) {
+      document.body.classList.remove('pdf-mode');
+      wrapper.style.width = originalWidth;
+      wrapper.style.maxWidth = originalMaxWidth;
+      loadingModal.style.display = 'none';
+      saveBtn.disabled = false;
+      alert("處理過程發生異常，請重試：" + err);
+    }
   }
 
   function loadData() {
@@ -446,7 +568,7 @@
     historySection.style.display = 'block';
     historyBox.innerHTML = '';
 
-    historyLogs.forEach((log, index) => {
+    historyLogs.forEach((log) => {
       const item = document.createElement('div');
       item.className = 'history-item';
       item.innerHTML = `
@@ -454,7 +576,7 @@
           <strong>[${log.role}] ${log.name}</strong><br>
           <small style="color:#64748b;">簽署時間：${log.time}</small>
         </div>
-        <img src="${log.image}" style="height: 40px; border: 1px solid #cbd5e1; background: #fff; padding: 2px; border-radius: 4px;">
+        <img src="${log.image}" style="height: 45px; border: 1px solid #cbd5e1; background: #fff; padding: 2px; border-radius: 4px;">
       `;
       historyBox.appendChild(item);
     });
