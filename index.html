@@ -35,8 +35,9 @@
 
     .section-card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; background: #ffffff; page-break-inside: avoid !important; break-inside: avoid !important; }
     .section-title { font-size: 14.5px; font-weight: bold; color: #1e3a8a; margin-top: 0; margin-bottom: 8px; border-left: 4px solid #2563eb; padding-left: 8px; }
-    .section-card ol { margin: 0; padding-left: 20px; font-size: 12.5px; color: #475569; line-height: 1.6; }
-    .checkbox-label { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; font-weight: bold; color: #166534; cursor: pointer; }
+    .section-card ol { margin: 0; padding-left: 20px; font-size: 12.5px; color: #334155; line-height: 1.65; }
+    .section-card ol li { margin-bottom: 4px; }
+    .checkbox-label { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; font-size: 12.5px; font-weight: bold; color: #166534; cursor: pointer; }
 
     .sig-group-title { font-size: 15px; font-weight: bold; color: #0f172a; margin-top: 20px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     
@@ -140,7 +141,7 @@
   
   <div class="header">
     <h1>外包廠商入廠施工安全告知與簽署紀錄表</h1>
-    <p>包含：行程教育 ‧ 危害因素告知 ‧ 動火作業須知</p>
+    <p>包含：承攬商行程教育 ‧ 職業安全衛生危害因素告知 ‧ 動火作業安全管制須知</p>
   </div>
 
   <div class="search-bar no-pdf">
@@ -167,53 +168,63 @@
     </tr>
   </table>
 
+  <!-- 第一部分：行程教育 -->
   <div class="section-card">
-    <div class="section-title">第一部分：廠商行程與安全教育須知</div>
+    <div class="section-title">第一部分：承攬商入廠行程教育與安全衛生管理須知</div>
     <ol>
-      <li>所有入廠作業人員必須全程依規定配戴臨時工作證與標準安全防護具（合格安全帽、安全鞋、高反光背心等）。</li>
-      <li>嚴禁攜帶違禁品、酒精性飲料或未經報備審查合格之危險性化學品進入廠區範圍。</li>
-      <li>施工人員活動範圍僅限於申請核准之作業區域，嚴禁擅自跨越進入未授權之管制區、機房或生產線。</li>
-      <li>每日進場作業前須向廠區監工或安衛窗口完成點名報到，作業完畢後應落實現場環境 5S 清理並辦理退場確認手續。</li>
-      <li>廠區內全面禁菸，若需抽菸請至指定吸菸區；行進間禁止使用手機，並遵行廠內安全人行通道標示。</li>
+      <li><strong>報到與門禁管制：</strong>所有入廠施工人員須事先完成入廠申請與安全教育訓練，每日進場前須至警衛室或指定窗口換發並全程明顯配戴「臨時工作證」，嚴禁冒用或轉借他人。</li>
+      <li><strong>個人防護具（PPE）規定：</strong>進入廠區與施工現場，必須依作業性質全程正確配戴檢驗合格之安全帽（並扣緊帽帶）、安全鞋、高反光背心；從事高空、焊接、研磨或化學品作業時，須加戴安全帶、護目鏡、防塵/防毒口罩或耳塞等防護具。</li>
+      <li><strong>作業區域與動線限制：</strong>施工人員僅限於核准之作業區域內活動，進出廠區須遵循指定人行通道，嚴禁擅自跨越進入非施工區域、機房、變電室、管制區或觸碰廠內任何生產機台與開關閥門。</li>
+      <li><strong>違禁品與身心狀態管制：</strong>廠區內全面禁菸（含電子菸）、禁酒、禁食檳榔，嚴禁攜帶打火機、火柴、酒精性飲料、毒品、危險物品及未經報備核准之化學品入廠；若有飲酒、宿醉或身體不適者嚴禁進場作業。</li>
+      <li><strong>車輛限速與物料堆置：</strong>廠商車輛入廠須依規定路線行駛，廠內限速 15 公里/小時以下並開啟大燈，嚴禁違規停放阻礙消防栓、逃生門或緊急通道；施工機具與物料應整齊堆放並做好防傾倒措施。</li>
+      <li><strong>環境整理與緊急應變：</strong>每日收工前須確實斷水、斷電、關閉氣源，並將廢棄物分類清運乾淨（落實 5S）；若遇火警警報、氣體外洩或工安意外事故，應立即停止作業並通報廠區監工或安衛人員，依指示疏散至緊急集合點。</li>
     </ol>
     <label class="checkbox-label">
-      <input type="checkbox" class="agree-check" onchange="validateForm()"> [✓] 本人已完全理解並同意遵照上述「行程教育須知」
+      <input type="checkbox" class="agree-check" onchange="validateForm()"> [✓] 本人及所屬施工團隊已完全理解並同意遵照上述「入廠行程教育與安全管理須知」
     </label>
   </div>
 
+  <!-- 第二部分：危害因素告知 -->
   <div class="section-card">
-    <div class="section-title">第二部分：施工區域危害因素告知</div>
+    <div class="section-title">第二部分：施工區域作業危害因素告知（依職業安全衛生法第 26 條）</div>
     <ol>
-      <li><strong>墜落危害：</strong>凡於高度達 2 公尺以上之高處作業，必須全程確實勾掛雙大勾背負式安全帶，並依規定設置合格施工架、安全母索或安全防護網；開口邊緣必須設置護欄與警示標示。</li>
-      <li><strong>感電危害：</strong>臨時用電設施須符合防爆防漏電規範，嚴禁私自接駁廠內配電盤；所有外接插座及延長線路均須設置合格之高敏感度漏電斷路器，破損電線及未接地之電動工具一律禁止使用。</li>
-      <li><strong>局限空間危害：</strong>進入儲槽、地下管溝、人孔等局限空間作業前，必須確實完成機械通風換氣，並實施氧氣（18%~23%）及可燃性/有害氣體連續監測合格，嚴禁人員單獨進場作業，入口處需配置專責監視人員。</li>
-      <li><strong>物體飛落與碰撞：</strong>實施高空作業、吊掛吊裝或上下交叉作業區域，下方應劃設警戒區並以警戒繩圍阻管制，非作業人員嚴禁進入，作業人員嚴禁停留於吊舉物下方。</li>
-      <li><strong>搬運與滾落危害：</strong>笨重物料應採機械輔助搬運，物料堆放高度不得超過規定標準，且應採取防傾倒、防滾落固定措施，確保逃生動線暢通。</li>
+      <li><strong>墜落與滾落危害：</strong>凡於高度達 2 公尺以上之高處、屋頂、開口邊緣或施工架作業，必須搭設合格施工架或設置護欄、安全母索及防墜網；作業人員必須全程確實勾掛「雙大勾背負式安全帶」，使用移動梯/合梯時須符合安全規範（嚴禁站立於頂板或跨越作業）。</li>
+      <li><strong>感電與漏電危害：</strong>臨時用電設備與電線須符合安全規範，嚴禁私自拆接廠內配電盤或總電源；所有外接插座、延長線及電動工具均須經由「高敏感度漏電斷路器（30mA、0.1秒內動作）」供電，電線絕緣破損、無接地線或潮濕環境使用未防水器具一律嚴禁使用。</li>
+      <li><strong>局限空間（缺氧、中毒）危害：</strong>進入儲槽、地下管溝、人孔、坑道、塔槽等局限空間前，必須先申請局限空間作業許可，作業前及作業中須持續實施機械通風換氣，並檢測氧氣濃度（維持 18%~23%）及可燃性、硫化氫、一氧化碳等有害氣體合格後方可進入；嚴禁單獨作業，入口處須指派專責監視人員全程留守並備妥救援裝備。</li>
+      <li><strong>物體飛落、倒塌與崩塌危害：</strong>實施高空作業、起重機具吊掛吊裝或上下層交叉作業時，下方作業半徑內必須劃設警戒區並以警戒繩及告示牌圍阻管制，嚴禁非作業人員進入或於吊舉物下方停留、行走；吊掛作業須由合格操作手及吊掛指揮手執行，並確認過負荷預防裝置與防滑舌片正常。</li>
+      <li><strong>切割、夾捲與衝撞危害：</strong>使用砂輪機、圓盤鋸、切割機等旋轉或動力機械時，必須確認護罩、安全防護裝置完整無缺，操作時嚴禁配戴棉紗手套以免捲入；廠內堆高機及重型機具頻繁進出區域，人員應注意視線死角並保持安全距離。</li>
+      <li><strong>化學品接觸與粉塵/噪音危害：</strong>鄰近化學品管線、儲槽或酸鹼作業區施工時，須事先確認管線流向與殘留物，穿戴耐酸鹼防護衣、手套及護目鏡，並熟悉鄰近緊急沖淋洗眼器位置；產生高濃度粉塵或高噪音作業時，須採取濕式作業或配戴合格防塵口罩與耳罩。</li>
+      <li><strong>火災與爆炸危害：</strong>廠內易燃性氣體、有機溶劑、粉塵區域或防爆區內，嚴禁使用非防爆型電氣設備、敲擊產生火花之工具，並嚴防靜電累積引發火災爆炸。</li>
     </ol>
     <label class="checkbox-label">
-      <input type="checkbox" class="agree-check" onchange="validateForm()"> [✓] 本人已完全理解並知悉「施工危害因素告知」內容
+      <input type="checkbox" class="agree-check" onchange="validateForm()"> [✓] 本人及所屬施工團隊已完全知悉上述「作業環境危害因素及防範措施」並將轉知所有進場人員
     </label>
   </div>
 
+  <!-- 第三部分：動火作業須知 -->
   <div class="section-card">
-    <div class="section-title">第三部分：動火作業安全須知</div>
+    <div class="section-title">第三部分：動火作業安全管制與防護須知</div>
     <ol>
-      <li>凡進行電焊、氣焊、乙炔熔切、砂輪打磨等任何會產生明火、火花或高熱之作業，施作前必須依法取得當日動火作業許可證。</li>
-      <li>動火點半徑 10 公尺範圍內之所有易燃物、易爆品、化學溶劑及地面溝渠開口，均須徹底清除或以專用防火毯、防火屏風施以嚴密包覆與防護隔離。</li>
-      <li>動火作業現場必須就近配置至少 2 具效期內合格之 ABC 乾粉滅火器，並指派受過訓練之專責「監火人」全程在場監護，施工期間監火人嚴禁擅離職守。</li>
-      <li>高處動火作業下方必須確實鋪設接火盆或耐燃防火毯，嚴防高溫熔渣或火花飛濺掉落波及下方區域。</li>
-      <li>作業結束後，監火人與施工負責人必須留於現場持續巡檢與觀察至少 30 分鐘以上，確認完全無暗火、無殘留熱源及無復燃之虞後，方得辦理動火撤場手續。</li>
+      <li><strong>動火許可證申請：</strong>凡於廠區內進行電焊、氣焊、乙炔/氧氣熔切、砂輪機研磨、噴燈加熱或任何會產生明火、火花、高熱表面之作業，動工前必須向廠區安衛或權責單位申請核發當日「動火作業許可證」，並將許可證張貼於現場明顯處，未經核准嚴禁動火。</li>
+      <li><strong>作業環境清理與隔離（10 公尺原則）：</strong>動火點半徑 10 公尺範圍內之所有易燃物、可燃物、紙箱、木棧板、油漬、化學溶劑及地面排水溝、管線開口、樓板孔洞，均須徹底清除乾淨，或以檢驗合格之不燃性防火毯、防火屏風施以嚴密包覆與隔離防護。</li>
+      <li><strong>消防滅火器材配置：</strong>動火作業現場必須於順風處就近配置至少 2 具以上效期內檢驗合格、壓力正常之 ABC 乾粉滅火器（或適用滅火設備），且確保現場所有作業人員均熟悉滅火器操作方式與位置。</li>
+      <li><strong>專責監火人全程監護：</strong>動火作業期間，承攬商必須指派受過消防訓練之專責「監火人」配戴識別標示全程在場監護，隨時注意火花飛濺方向與周遭溫度變化；動火期間監火人嚴禁兼任其他工作或擅離職守，一旦離場必須立即停止動火作業。</li>
+      <li><strong>高處動火接火防護：</strong>於高處或架空管線進行動火作業時，下方必須確實鋪設不燃性接火盆或耐高溫防火毯，並劃設下方警戒管制區，嚴防高溫熔渣或火花飛濺掉落引燃下方物品或燙傷人員。</li>
+      <li><strong>氣體鋼瓶與電焊機安全規範：</strong>氧氣、乙炔等高壓氣體鋼瓶必須直立放置於專用推車或以鐵鍊牢靠固定（嚴禁橫躺滾動），並裝設合格壓力錶與「防爆回火防止器」，遠離火源及高溫處；電焊機須裝設自動電擊防止裝置，接地線應直接夾接於工作物本體。</li>
+      <li><strong>完工後 30 分鐘餘火巡檢：</strong>動火作業結束後，須立即關閉氣體鋼瓶閥門與電源，且監火人與施工負責人必須留於現場持續巡檢觀察至少 30 分鐘以上，確認現場完全無暗火、無冒煙、無殘留高溫熱源及無復燃之虞後，通知廠區監工會同確認並辦理動火撤場手續。</li>
     </ol>
     <label class="checkbox-label">
-      <input type="checkbox" class="agree-check" onchange="validateForm()"> [✓] 本人已完全理解並承諾落實「動火作業須知」
+      <input type="checkbox" class="agree-check" onchange="validateForm()"> [✓] 本人及所屬施工團隊已完全理解並承諾嚴格落實上述「動火作業安全管制須知」
     </label>
   </div>
 
+  <!-- 歷史簽署紀錄 (調閱時呈現) -->
   <div class="section-card" id="history-section" style="display:none;">
     <div class="section-title">歷史電子簽署紀錄 (已存檔內容)</div>
     <div id="history-list-box" class="history-list"></div>
   </div>
 
+  <!-- 多人簽名區 -->
   <div class="sig-group-title">
     <span>電子簽名區（支援多人同時簽名）</span>
     <button class="btn btn-add no-pdf" onclick="addSignatureCard()">+ 新增簽名人員</button>
@@ -221,6 +232,7 @@
 
   <div id="sig-cards-container"></div>
 
+  <!-- 操作按鈕 -->
   <div class="actions no-pdf">
     <button class="btn" id="save-btn" disabled onclick="saveDataAndExportPDF()">儲存並上傳雲端歸檔</button>
   </div>
@@ -234,9 +246,8 @@
   let sigPadInstances = [];
   let historyLogs = [];
   let cardCounter = 0;
-  let isNewFormMode = true; // 標記是否為新開表單（調閱補簽不增加新單號）
+  let isNewFormMode = true;
 
-  // 取得台灣本地準確的 YYYYMMDD 與 YYYY-MM-DD（不受 UTC 早上八點前跨日誤差影響）
   function getLocalTodayInfo() {
     const now = new Date();
     const yyyy = now.getFullYear();
@@ -248,7 +259,6 @@
     };
   }
 
-  // 計算當日下一個待用單號（僅讀取，重新整理不會偷加 1）
   function previewNextFormId() {
     const todayInfo = getLocalTodayInfo();
     const lastDate = localStorage.getItem('SAFETY_FORM_SAVED_DATE');
@@ -261,9 +271,7 @@
 
   window.onload = function() {
     const todayInfo = getLocalTodayInfo();
-    // 施工日期精準代入本地當天日期
     document.getElementById('work-date').value = todayInfo.dashed;
-    // 單號顯示當天待填序號（重新整理幾次都維持同一號，直到正式存檔才進位）
     document.getElementById('form-id').value = previewNextFormId();
 
     addSignatureCard('施工負責人');
@@ -443,7 +451,6 @@
       return;
     }
 
-    // 顯示「請稍等約 5 秒鐘」轉圈小視窗
     const saveBtn = document.getElementById('save-btn');
     const loadingModal = document.getElementById('loading-modal');
     saveBtn.disabled = true;
@@ -465,7 +472,6 @@
     };
     localStorage.setItem('SAFETY_FORM_' + formId, JSON.stringify(formData));
 
-    // 只有在「新表單正式送出存檔」時，才把當日序號累加紀錄起來
     if (isNewFormMode) {
       const todayInfo = getLocalTodayInfo();
       const lastDate = localStorage.getItem('SAFETY_FORM_SAVED_DATE');
@@ -473,7 +479,7 @@
       savedCount = (lastDate === todayInfo.compact) ? (savedCount + 1) : 1;
       localStorage.setItem('SAFETY_FORM_SAVED_DATE', todayInfo.compact);
       localStorage.setItem('SAFETY_FORM_SAVED_COUNT', savedCount);
-      isNewFormMode = false; // 避免同一張表單連按兩次又跳號
+      isNewFormMode = false;
     }
 
     window.scrollTo(0, 0);
@@ -496,7 +502,6 @@
     };
 
     try {
-      // 直接在背景轉成 PDF Base64，不呼叫 .save()，就不會詢問是否下載到手機/電腦
       const pdfBase64 = await html2pdf().set(opt).from(wrapper).outputPdf('datauristring');
 
       document.body.classList.remove('pdf-mode');
@@ -556,7 +561,7 @@
     }
 
     const data = JSON.parse(savedData);
-    isNewFormMode = false; // 調閱舊單補簽，維持原單號
+    isNewFormMode = false;
     document.getElementById('form-id').value = data.formId;
     document.getElementById('project-name').value = data.projectName || '';
     document.getElementById('vendor-name').value = data.vendorName || '';
